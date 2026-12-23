@@ -8,7 +8,8 @@ A low-poly 3D smash-'em-up for phones. You are the sorcerer in the saddle of a g
 
 - **Drag anywhere to walk.** Push into houses and the golem smashes on its own. Stomp hits everything around you, Hurl throws a chunk of your golem at anything far away, and your wand pecks at the nearest foe by itself.
 - **Size matters.** Anything below the golem's waist gets trampled, chest-high things break when you barge them (and chip you), and taller ones need smashing or a Stomp.
-- **Rebuild as you go.** Stand near a fountain, rubble, a tree or a forge and Summon to rebuild. Tap a limb first to aim it.
+- **March down the king's road.** A run is twelve towns long and ends at the capital, Kingsreach. After each town you pick your next one from two or three roads, and every kind of town (market, mill, timber, forge, quarry, barrow, garrison) has its own layout and its own materials. Flatten Kingsreach for an ending that depends on what your golem is made of, then march on past the crown if you like.
+- **Rebuild as you go.** Stand near a fountain, well, rubble, a tree, a forge, a quarry or a barrow and Summon to rebuild. Tap a limb first to aim it.
 - **The town fights back.** Pitchforks, archers, fire arrows, catapults, cannons and ballistae, while builder crews fortify the far side of town. Topple the bell tower to quiet the alarm.
 - **Heroes and bosses.** Named heroes smash some materials and bounce off others, and some flee and return with a grudge. Giants and dragons come to wreck the town, so you have to save it before you can destroy it.
 
@@ -26,7 +27,7 @@ Each limb takes the shape of the material it is mostly made of. Mix two in one l
 | Bone | Ribs, claws and spikes | Longer reach; scares townsfolk |
 | Scale | Overlapping dragon scales | Fireproof; deflects arrows and bolts |
 
-Bone and scale come from the giants and dragons you drive off.
+Stone comes from quarry towns. Bone comes from barrow towns and the giants you drive off, and scale from dragons.
 
 ## Also in it
 

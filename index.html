@@ -145,6 +145,15 @@ body.menu #hudtop,body.menu #doll,body.menu #acts,body.menu #marks,body.menu #st
 #tabs .ic{font-size:22px;color:var(--ember)}
 #tabs em{position:absolute;top:4px;right:7px;font:800 10px system-ui,sans-serif;font-style:normal;color:var(--crystal)}
 #best{font-size:12px;opacity:.75;margin-top:9px}
+.road .mats{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--crystal);letter-spacing:.04em}
+.road em{display:block;font-style:normal;font-size:11.5px;opacity:.85;margin-top:2px}
+.roadmap{display:flex;gap:5px;justify-content:center;align-items:center;margin:4px 0 6px}
+.roadmap span{width:18px;height:18px;border-radius:50%;background:var(--stone-lo);font-size:10px;line-height:18px;box-shadow:inset 0 0 0 2px #ffffff22}
+.roadmap span.done{background:#6a46b8}
+.roadmap span.now{background:var(--ember);color:#36170c;font-weight:800}
+.roadmap span.cap{width:22px;background:#7a1f2b}
+#rev{position:fixed;left:8px;bottom:calc(4px + env(safe-area-inset-bottom));font-size:10px;opacity:.45;z-index:6;pointer-events:none;display:none}
+body.menu #rev{display:block}
 #best:empty{display:none}
 #sheet{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#0b0712b3;padding-top:calc(44px + env(safe-area-inset-top))}
 #box{width:100%;max-width:430px;max-height:100%;min-height:55%;display:flex;flex-direction:column;background:#2a213f;border-radius:20px 20px 0 0;box-shadow:inset 0 3px 0 var(--stone-hi)}
@@ -186,12 +195,12 @@ body.menu #hudtop,body.menu #doll,body.menu #acts,body.menu #marks,body.menu #st
   <button id="daily" hidden></button>
   <button id="alt" hidden>Abandon run</button>
   <nav id="tabs"><button data-t="help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3"/><path d="M12 19h.01"/></svg><span>How to play</span></button><button data-t="today"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Today</span></button><button data-t="codex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14"/></svg><span>Grimoire</span></button><button data-t="opts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg><span>Settings</span></button></nav>
-  <p id="best"></p>
+  <p id="best"></p><div id="rev">rev 2</div>
 </div></div>
 <div id="sheet" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="stitle">
   <div id="shead"><h2 id="stitle"></h2><button id="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="panes">
-  <div id="p_help"><div class="how"><i>👣</i><div><b>Walk and smash</b><p>Drag anywhere to walk. Push into houses and the golem smashes on its own.</p></div></div><div class="how"><i>💥</i><div><b>Stomp</b><p>A ground slam that hits everything around you.</p></div></div><div class="how"><i>🌀</i><div><b>Summon</b><p>Stand near a fountain, rubble, tree or forge to rebuild. Tap a limb first to aim it.</p></div></div><div class="how"><i>🪨</i><div><b>Hurl</b><p>Throws a chunk of your golem at dragons, siege engines and anything far away. Your wand pecks at the nearest foe by itself.</p></div></div><div class="how"><i>🧱</i><div><b>Materials</b><p>The most common material in a limb sets its shape. 🧱 Stone is built masonry: it cracks, then a whole section drops. 💧 Water is fireproof, and water legs leave puddles that slow foes and douse fires. 🪵 Wood is quick, but a burning wooden limb spreads fire wherever it goes. ⚙️ Iron is slow and hits hardest, and glows hot near fire, setting whatever it hits alight. 🧱 Rubble is a trailing cluster: its punches spray shrapnel, and it pulls debris back in near ruins. 🦴 Bone reaches further and scares townsfolk off. 🐉 Scale is fireproof and deflects arrows.</p></div></div><div class="how"><i>✨</i><div><b>Alloys</b><p>Put two materials in one limb, about a quarter each, for bonus effects. Try water into stone first.</p></div></div><div class="how"><i>📏</i><div><b>Size matters</b><p>Below your waist gets trampled. Chest-high breaks when you barge it, and chips you. Taller needs smashing or a Stomp.</p></div></div><div class="how"><i>⚔️</i><div><b>Heroes</b><p>They smash some materials and bounce off others. Beat one to win their crystal: a little more damage for the whole run, and a stronger boon after the town. Some flee and return with a grudge.</p></div></div><div class="how"><i>🐉</i><div><b>Bosses</b><p>They come to wreck your town. Save it so you can destroy it later. They leave rare materials.</p></div></div><div class="how"><i>🛡️</i><div><b>The town fights back</b><p>Builders fortify the far side. Finish contracts in time for rewards. Topple the bell tower to quiet the alarm.</p></div></div><div class="how"><i>🪑</i><div><b>Upgrades</b><p>Raze 4, 10 and 22 buildings for a better chair and new spells. Pick a boon after every town.</p></div></div></div>
+  <div id="p_help"><div class="how"><i>👣</i><div><b>Walk and smash</b><p>Drag anywhere to walk. Push into houses and the golem smashes on its own.</p></div></div><div class="how"><i>💥</i><div><b>Stomp</b><p>A ground slam that hits everything around you.</p></div></div><div class="how"><i>🌀</i><div><b>Summon</b><p>Stand near a fountain, rubble, tree or forge to rebuild. Quarries give stone and old barrows give bone. Tap a limb first to aim it.</p></div></div><div class="how"><i>🗺️</i><div><b>The king's road</b><p>After every town, pick the next one. Mill towns are full of water, timber villages of wood, forge towns of iron. The road runs twelve towns to the capital, Kingsreach. Plan your golem around where you march.</p></div></div><div class="how"><i>🪨</i><div><b>Hurl</b><p>Throws a chunk of your golem at dragons, siege engines and anything far away. Your wand pecks at the nearest foe by itself.</p></div></div><div class="how"><i>🧱</i><div><b>Materials</b><p>The most common material in a limb sets its shape. 🧱 Stone is built masonry: it cracks, then a whole section drops. 💧 Water is fireproof, and water legs leave puddles that slow foes and douse fires. 🪵 Wood is quick, but a burning wooden limb spreads fire wherever it goes. ⚙️ Iron is slow and hits hardest, and glows hot near fire, setting whatever it hits alight. 🧱 Rubble is a trailing cluster: its punches spray shrapnel, and it pulls debris back in near ruins. 🦴 Bone reaches further and scares townsfolk off. 🐉 Scale is fireproof and deflects arrows.</p></div></div><div class="how"><i>✨</i><div><b>Alloys</b><p>Put two materials in one limb, about a quarter each, for bonus effects. Try water into stone first.</p></div></div><div class="how"><i>📏</i><div><b>Size matters</b><p>Below your waist gets trampled. Chest-high breaks when you barge it, and chips you. Taller needs smashing or a Stomp.</p></div></div><div class="how"><i>⚔️</i><div><b>Heroes</b><p>They smash some materials and bounce off others. Beat one to win their crystal: a little more damage for the whole run, and a stronger boon after the town. Some flee and return with a grudge.</p></div></div><div class="how"><i>🐉</i><div><b>Bosses</b><p>They come to wreck your town. Save it so you can destroy it later. They leave rare materials.</p></div></div><div class="how"><i>🛡️</i><div><b>The town fights back</b><p>Builders fortify the far side. Finish contracts in time for rewards. Topple the bell tower to quiet the alarm.</p></div></div><div class="how"><i>🪑</i><div><b>Upgrades</b><p>Raze 4, 10 and 22 buildings for a better chair and new spells. Pick a boon after every town.</p></div></div></div>
   <div id="p_today" hidden></div>
   <div id="p_codex" hidden></div>
   <div id="p_opts" hidden></div>
@@ -367,7 +376,8 @@ function settle(s){
     if(s.sails)world.remove(s.sails);
     if(s.counts){
       flattened++;
-      if(blame==='boss'){bossRazed++;bossRazedAll++;if(boss)say(boss.name+' wrecked one of YOUR buildings! ('+bossRazed+'/'+bossLimit+')',2.8,2);}
+      if(blame==='boss'&&boss&&boss.guard){stats.razed++;}
+      else if(blame==='boss'){bossRazed++;bossRazedAll++;if(boss)say(boss.name+' wrecked one of YOUR buildings! ('+bossRazed+'/'+bossLimit+')',2.8,2);}
       else{total++;recent++;stats.razed++;buzz(30);onRaze(s);}thud(55,.7,.35,'sawtooth');
       hitStop=Math.max(hitStop,.06);
       addSource('rubble',s.x,s.z,3,null,s);
@@ -454,15 +464,87 @@ function forge(x,z){
   mesh(boxG,0x8d99a8,g,-3,.9,.5,1.8,.7,.8);mesh(boxG,0x8d99a8,g,-3,.35,.5,.8,.7,.6);
   addSource('iron',x,z,5,g);
 }
+/* ---------- the king's road: kinds of town ---------- */
+const CAMPAIGN=12;
+const KINDS={
+  market:{e:'🏘️',n:'Market town',mats:['water','iron','wood','rubble'],d:'Fountains, forges and a busy square.'},
+  mill:{e:'💧',n:'Mill town',mats:['water','wood','rubble'],d:'A millpond and wells everywhere. No forges.'},
+  timber:{e:'🌲',n:'Timber village',mats:['wood','water','rubble'],d:'Groves and log piles in every street. Wood burns, mind.'},
+  forge:{e:'⚒️',n:'Forge town',mats:['iron','water','wood','rubble'],d:'Forges on every corner, and houses banded with iron.'},
+  quarry:{e:'⛏️',n:'Quarry town',mats:['stone','iron','water','wood','rubble'],d:'Quarry pits: the only place to rebuild in plain stone.'},
+  barrow:{e:'🦴',n:'Barrow town',mats:['bone','water','wood','rubble'],d:'Built on an old giants\' barrow. Bones to summon, and it is always night.',from:5},
+  garrison:{e:'⚔️',n:'Garrison town',mats:['water','iron','wood','rubble'],d:'Heroes muster here, twice as often. More crystals, more trouble.',from:3,mods:{heroes:1}},
+  capital:{e:'👑',n:'The capital',mats:['water','iron','wood','rubble'],d:'Thick walls, a keep and the king\'s own guard.',mods:{bastion:1}}
+};
+const TOWNPAL={
+  market:{w:[0xe8d3a8,0xd9b38c,0xc9c2b0,0xe3c08a,0xd7a9a0],r:[0xb2483b,0x8c3f5d,0x46608c,0x9a5b30,0x4f7a66]},
+  mill:{w:[0xeee6d6,0xdfe4e8,0xd6d0c4,0xe8dcc0],r:[0x46608c,0x3f7a8a,0x5a6a9a,0x7a8a9a]},
+  timber:{w:[0xb98a5a,0xa8784a,0xc9a070,0x9a6a40],r:[0x4f6a3a,0x6b4a2f,0x5a7a3a,0x8a5a30]},
+  forge:{w:[0x8a8494,0x9a92a0,0x7a7484,0xa49a8c],r:[0x3a3a4a,0x5a3a3a,0x4a4a5a,0x6a4a3a]},
+  quarry:{w:[0xe0cfa0,0xd4bf8a,0xc9b48a,0xe8d8b0],r:[0x9a5b30,0xb2483b,0x8a6a4a,0x7a5a3a]},
+  barrow:{w:[0x9aa08e,0x8a8f80,0xa8a898,0x7f8476],r:[0x3a3f4a,0x4a3a4a,0x2f3a3a,0x4a4a3a]},
+  garrison:{w:[0xb4aec0,0xa49db0,0xc0b8b0,0x9a96a8],r:[0xb2343f,0x8a2a2a,0x46608c,0x7a1f2b]},
+  capital:{w:[0xf0ece2,0xe8e0cc,0xdcd6e0,0xf2e6cc],r:[0x7a1f2b,0x46608c,0x2d3a7a,0xb2343f,0xc9a23a]}
+};
+let kindNow='market', road=null, opts=null, boonDone=false, crowned=false, roadPick=null;
+const regionOf=n=>n<=4?{n:'The Shires',odds:[.18,.14]}:n<=8?{n:'The Fenlands',odds:[.15,.4]}:n<CAMPAIGN?{n:'The Crown Hills',odds:[.35,.15]}:n===CAMPAIGN&&!crowned?{n:'Kingsreach',odds:[0,0]}:{n:'Beyond the Crown',odds:[.25,.25]};
+function well(x,z){
+  const g=new T.Group();g.position.set(x,0,z);world.add(g);
+  const c=new T.CylinderGeometry(1,1,1,9);
+  mesh(c,0x9a96a8,g,0,.6,0,2.2,1.2,2.2);mesh(c,waterMat,g,0,1.15,0,1.8,.1,1.8);
+  [-1,1].forEach(sd=>mesh(boxG,0x6b4a35,g,sd*1.7,1.9,0,.25,2.6,.25));
+  mesh(boxG,0x8c3f5d,g,0,3.35,0,4.2,.3,2.6).rotation.x=0;mesh(boxG,0x6b4a35,g,0,2.6,0,3.4,.2,.2);
+  glow(g,0x3a9fff,0,1.6,0,5);
+  addSource('water',x,z,Infinity,g);
+}
+function pond(x,z){
+  const g=new T.Group();g.position.set(x,0,z);world.add(g);
+  const c=new T.CylinderGeometry(1,1,1,16);
+  mesh(c,0x7a7686,g,0,.18,0,6.6,.36,6.6);mesh(c,waterMat,g,0,.38,0,6,.12,6);
+  for(let i=0;i<14;i++){const a=i/14*6.283+R(-.1,.1),r=R(5.6,6.4);mesh(boxG,i%3?0x5f8a4a:0x7aa05a,g,Math.cos(a)*r,R(.7,1.1),Math.sin(a)*r,.14,R(1.2,2),.14);}
+  mesh(boxG,0x6b4a35,g,0,.6,6.6,1.6,.2,3);[-.6,.6].forEach(px=>mesh(boxG,0x5b3a29,g,px,.3,7.8,.2,.8,.2));
+  glow(g,0x3a9fff,0,1.6,0,10);
+  addSource('water',x,z,Infinity,g);
+}
+function quarry(x,z,uses){
+  const g=new T.Group();g.position.set(x,0,z);world.add(g);
+  for(let i=0;i<9;i++){const a=i/9*6.283,r=i?R(1.4,2.8):0;const o=mesh(rockG,[0x8b8794,0x9d98a3,0x77737f][i%3],g,Math.cos(a)*r,R(.8,1.8),Math.sin(a)*r,i?R(1.6,2.6):3.2);o.rotation.set(R(0,3),R(0,3),R(0,3));}
+  mesh(boxG,0x6b4a35,g,3,2.6,0,.25,5.2,.25);mesh(boxG,0x6b4a35,g,1.6,5.1,0,3,.22,.22);mesh(boxG,0x3a2f3f,g,.4,4,0,.06,2.2,.06);
+  glow(g,0xc9a2ff,0,1.5,0,6);
+  addSource('stone',x,z,uses,g);
+}
+function barrow(x,z){
+  const g=new T.Group();g.position.set(x,0,z);world.add(g);
+  const m=mesh(blobG,0x5a6a4a,g,0,-.2,0,1);m.scale.set(6.5,2.2,5);
+  const bone=0xe8e0c8;
+  for(let i=0;i<6;i++){const zz=-3+i*1.2,h=3.6-Math.abs(i-2.5)*.4;[-1,1].forEach(sd=>{const r=mesh(boxG,bone,g,sd*1.8,h*.55+.6,zz,.45,h,.45);r.rotation.z=-sd*.45;});}
+  mesh(boxG,bone,g,0,1.4,0,.5,.5,8);
+  const sk=mesh(rockG,bone,g,0,1.6,4.6,1.6);sk.scale.set(1.5,1.1,1.3);
+  [-.6,.6].forEach(px=>mesh(boxG,new T.MeshBasicMaterial({color:0x9ff6c0}),g,px,1.9,5.9,.4,.35,.1));
+  glow(g,0x9ff6c0,0,2,0,8);
+  addSource('bone',x,z,6,g);
+}
+function grove(x,z,n){for(let i=0;i<n;i++){const a=i/n*6.283+R(-.3,.3),r=i?R(2.2,3.4):0;tree(x+Math.cos(a)*r,z+Math.sin(a)*r);}}
+function graves(x,z){[[0,0],[2.4,.6],[-2.2,.8],[.6,2.6],[-1.4,-2.2],[2,-2]].forEach(([dx,dz])=>prop(x+dx,z+dz,s=>{block(s,0,.7,0,.9,1.4,.3,jit(0x8a8f80));block(s,0,1.5,0,.5,.3,.32,jit(0x8a8f80));}));}
+/* every kind uses the same four open spots: the square and three yards */
+function townSources(){
+  const k=kindNow;
+  if(k==='mill'){pond(0,0);well(23,-2);well(-24,44);grove(-23,-46,3);}
+  else if(k==='timber'){grove(0,0,5);grove(23,-2,4);grove(-23,-46,4);fountain(-24,44);dropPile('wood',-30,8,4);dropPile('wood',30,24,4);}
+  else if(k==='forge'){forge(0,0);forge(23,-2);forge(-23,-46);well(-24,44);dropPile('iron',-30,8,3);}
+  else if(k==='quarry'){quarry(0,0,7);quarry(-23,-46,6);forge(23,-2);well(-24,44);}
+  else if(k==='barrow'){barrow(0,0);fountain(-24,44);well(23,-2);graves(-23,-46);}
+  else{fountain(0,0);fountain(-24,44);forge(23,-2);forge(-23,-46);}
+}
 function buildTown(){
   scene.remove(world);world=new T.Group();scene.add(world);buildings=[];structs=[];loose=[];sources=[];chimneys=[];fires=[];rising=[];
   solid.count=0;lit.count=0;
   smoke.forEach(p=>scene.remove(p.o));smoke=[];
-  const walls=[0xe8d3a8,0xd9b38c,0xc9c2b0,0xe3c08a,0xd7a9a0], roofs=[0xb2483b,0x8c3f5d,0x46608c,0x9a5b30,0x4f7a66];
+  const PAL=TOWNPAL[kindNow]||TOWNPAL.market, walls=PAL.w, roofs=PAL.r;
   const pick=a=>a[rnd()*a.length|0];
   [[-14,-18],[14,-18],[-28,-14],[28,-14],[-14,18],[14,18],[-28,14],[28,14],[-13,-34],[13,-36],[-32,-32],[31,-31],[-13,34],[13,36],[-31,31],[33,29],[-43,-13],[43,13],[-43,13]]
     .forEach(([x,z])=>house(x,z,R(5.2,6.8),R(3.6,4.8),R(5,6),pick(walls),pick(roofs)));
-  house(0,-48,9,7.5,8,0xc9c2b0,0x46608c).landmark='hall';       // great hall
+  (kindNow==='capital'?house(0,-48,11.5,9,9.5,0xe8e4f0,0x7a1f2b):house(0,-48,9,7.5,8,0xc9c2b0,0x46608c)).landmark='hall';       // great hall (the keep in Kingsreach)
   const bt=tower(-11,-49,2.4,12,0xb4aec0,0x46608c);bt.landmark='bell';       // bell tower
   bt.bellTop=glow(world,0xffe27a,-11,13.5,-49,3);
   tower(-50,0,2.8,11,0x9a96a8,0xb2483b);tower(50,0,2.8,11,0x9a96a8,0xb2483b);
@@ -486,21 +568,26 @@ function buildTown(){
     if(n%3===0)for(let r=0;r<2;r++)for(let i=0;i<3-r;i++)block(s,i*1.25+r*.6,.55+r*1.05,0,1.2,1.05,1,jit(0xd9b84a));
     else if(n%3===1)for(let i=0;i<5;i++)block(s,(i%3)*.95,.6+(i>2?1.2:0),(i%2)*.5,.85,1.2,.85,jit(0x8a5a34),{ry:R(0,1)});
     else for(let i=0;i<8;i++)block(s,i*.9,.8,0,.2,1.6,.2,jit(0x7d5434));}));
-  fountain(0,0);fountain(-24,44);
-  forge(23,-2);forge(-23,-46);
+  townSources();
+  if(kindNow==='capital'){
+    /* the king's avenue: banners all the way to the keep, and a second tower beside it */
+    tower(11,-50,2.4,12,0xe8e4f0,0x7a1f2b);
+    [38,24,-26,-36].forEach(z=>[-4.6,4.6].forEach(x=>prop(x,z,s=>{for(let i=0;i<6;i++)block(s,0,.5+i,0,.25,1,.25,0x4b3326);block(s,0,6.3,0,.5,.5,.5,0xffd24a);
+      for(let i=0;i<3;i++)block(s,x>0?.6:-.6,5.2-i*1.05,0,1,1,.08,i===1?0xffd24a:0x9a1f2b);})));
+  }
   for(let i=0;i<52;i++){const a=i/52*6.283,r=R(65,80);tree(Math.cos(a)*r,Math.sin(a)*r);}
   [[-8,-26],[8,26],[-22,1],[36,3],[9,-12],[-37,22],[24,40]].forEach(([x,z])=>tree(x,z));
   /* later towns are bigger, and some houses start fortified */
-  const extra=Math.min(15,3*(town-1));
-  for(let n=0,tries=0;n<extra&&tries<500;tries++){
-    const a=R(0,6.283), r=R(14,52), x=Math.cos(a)*r, z=Math.sin(a)*r;
+  const cap=kindNow==='capital', extra=Math.min(15,3*(town-1))+(cap?12:0);
+  for(let n=0,tries=0;n<extra&&tries<(cap?1500:500);tries++){
+    const a=R(0,6.283), r=R(14,cap?55:52), x=Math.cos(a)*r, z=Math.sin(a)*r;
     if(Math.abs(x)<6||Math.abs(z)<6)continue;
-    if(structs.some(q=>q.kind!=='wall'&&Math.hypot(q.x-x,q.z-z)<q.rad+(q.counts?7.5:5)))continue;
+    if(structs.some(q=>q.kind!=='wall'&&Math.hypot(q.x-x,q.z-z)<q.rad+(q.counts?(cap?6.6:7.5):(cap?4.2:5))))continue;
     if(sources.some(q=>Math.hypot(q.x-x,q.z-z)<7))continue;
     house(x,z,R(5.2,6.8),R(3.6,4.8),R(5,6),pick(walls),pick(roofs));n++;
   }
   const base=Math.min(3,Math.floor((town-1)*.7));
-  buildings.forEach(q=>{const n=mods.bastion?2+(rnd()<.4?1:0):Math.floor(rnd()*(base+1));for(let i=0;i<n;i++)fortify(q);});
+  buildings.forEach(q=>{const n=(mods.bastion?2+(rnd()<.4?1:0):Math.floor(rnd()*(base+1)))+(kindNow==='forge'?1:0);for(let i=0;i<n;i++)fortify(q);});
 }
 
 /* ---------- golem ---------- */
@@ -1514,7 +1601,7 @@ function weave(k,m){
 function summon(){
   if(state!=='play'||cast)return;
   const s=nearSource();
-  if(!s){say('Get closer to a fountain, rubble, tree or forge.');return;}
+  if(!s){say('Get closer to something to summon from: water, rubble, trees, a forge, a quarry or bones.');return;}
   const k=chosen||neediest();
   if(!k){say('Your golem is whole. Tap a part to reshape it.');return;}
   cast={s,k,t:0,dur:1.3,great:false,em:0};thud(300,.9,.08,'sine');
@@ -1851,7 +1938,7 @@ const HEROES={
   frost:{weapon:'frost staff',names:['Mirela Frostwhisper','Brother Rime','Kesh of the White Pond'],range:20,cd:2.5,dmg:7,slow:2,spd:6,armor:0x5a7a9a,cape:0x7ac8e8,hat:0xe8f4ff,glow:0x9fe4ff},
   magnet:{weapon:'lodestone rod',names:['Tinker Pell','Professor Lodestone','Magda the Magnetic'],range:18,cd:2.7,dmg:8,spd:6,armor:0x6b4a2f,cape:0x8a6a3c,hat:0x3a2f3f,glow:0xff4ab0}
 };
-const BOSSNAMES={giant:['Grumbold the Hill Giant','Old Mossback','Thudda Bigfoot'],dragon:['Vexmaw the Ember Drake','Cindertooth','Scaldra the Red']};
+const BOSSNAMES={giant:['Grumbold the Hill Giant','Old Mossback','Thudda Bigfoot'],dragon:['Vexmaw the Ember Drake','Cindertooth','Scaldra the Red'],colossus:['The King\'s Colossus']};
 let mode='raze', boss=null, bossDone=false, bossRazed=0, bossLimit=5, cheerT=0, heroT=75, blame=null, bigT=0, bigD=1, lastHero='';
 const truce=()=>mode==='defend'||cheerT>0;
 function marker(icon,small){const m=document.createElement('div');m.className='mk foe'+(small?' sm':'');m.innerHTML='<b>'+icon+'</b>';$('marks').appendChild(m);return m;}
@@ -1993,26 +2080,46 @@ function dropPile(type,x,z,uses=4){
 /* bosses */
 function startBoss(){
   bossDone=true;mode='defend';bossRazed=0;bossLimit=4+Math.min(2,Math.floor(town/3));
-  const kind=town===2?'giant':town===3?'dragon':Math.random()<.5?'giant':'dragon';
-  const f=kind==='giant'?makeGiant():makeDragon(), a=Math.atan2(golem.position.z,golem.position.x)+Math.PI;
+  const kind=kindNow==='capital'?'colossus':town===2?'giant':town===3?'dragon':Math.random()<.5?'giant':'dragon';
+  const f=kind==='giant'?makeGiant():kind==='colossus'?makeColossus():makeDragon(), a=Math.atan2(golem.position.z,golem.position.x)+Math.PI;
   f.g.position.set(Math.cos(a)*68,f.air?22:0,Math.sin(a)*68);
-  f.name=BOSSNAMES[kind][Math.random()*3|0];f.hp=f.max=(kind==='giant'?900:800)*(1+.2*(town-2));
-  f.mk=marker(kind==='giant'?'👹':'🐉');boss=f;foes.push(f);if(kind==='dragon')bossLimit++;   // it flies, so give a little slack
+  f.name=BOSSNAMES[kind][Math.random()*BOSSNAMES[kind].length|0];f.hp=f.max=(kind==='dragon'?800:900)*(1+.2*(town-2))*(kind==='colossus'?1.2:1);
+  f.mk=marker(kind==='colossus'?'👑':kind==='giant'?'👹':'🐉');boss=f;foes.push(f);if(kind==='dragon')bossLimit++;   // it flies, so give a little slack
+  if(kind==='colossus'){
+    /* the king's guard doesn't wreck its own city: it comes for you */
+    mode='raze';f.guard=true;f.slowT=0;f.burnT=0;
+    big('👑 THE KING\'S COLOSSUS','Brass, bolts and a bad attitude. It isn\'t here for the town. It\'s here for you.',4.2);
+    thud(45,1.6,.45,'sawtooth');thud(70,1.2,.3,'square');buzz([80,60,120]);shake=.6;bark('colossus',{},true);return;
+  }
   big("🧙 “DON'T TOUCH MY STUFF!”",f.name+' is here to wreck your town. Save it, so you can destroy it later.',4.2);
   thud(45,1.6,.45,'sawtooth');thud(70,1.2,.3,'square');buzz([80,60,120]);shake=.6;
   f.slowT=0;f.burnT=0;bark('boss',{},true);
 }
-function makeGiant(){
-  const g=new T.Group();scene.add(g);const skin=0xc49a7a;
-  const legs=[1.3,-1.3].map(x=>{const l=new T.Group();l.position.set(x,6,0);g.add(l);mesh(boxG,0x5a4636,l,0,-2.6,0,1.9,5.4,1.9);mesh(boxG,0x3a2a1a,l,0,-5.6,.4,2.1,.9,2.8);return l;});
-  mesh(boxG,0x6b7a3a,g,0,8.8,0,5.2,5.8,3.2);mesh(boxG,0x3a2a1a,g,0,7,0,5.4,.7,3.4);mesh(boxG,0xd9b84a,g,0,7,1.72,.9,.6,.1);
-  mesh(boxG,skin,g,0,13.1,.2,2.6,2.6,2.4);mesh(boxG,0x7a4a2a,g,0,12.3,1.2,2.3,1.6,.6);mesh(boxG,0x7a4a2a,g,0,14.5,0,2.8,.6,2.6);
+function makeGiant(C){
+  C=C||{skin:0xc49a7a,leg:0x5a4636,boot:0x3a2a1a,body:0x6b7a3a,belt:0x3a2a1a,buckle:0xd9b84a,hair:0x7a4a2a,club:0x6b4a2f};
+  const g=new T.Group();scene.add(g);const skin=C.skin;
+  const legs=[1.3,-1.3].map(x=>{const l=new T.Group();l.position.set(x,6,0);g.add(l);mesh(boxG,C.leg,l,0,-2.6,0,1.9,5.4,1.9);mesh(boxG,C.boot,l,0,-5.6,.4,2.1,.9,2.8);return l;});
+  mesh(boxG,C.body,g,0,8.8,0,5.2,5.8,3.2);mesh(boxG,C.belt,g,0,7,0,5.4,.7,3.4);mesh(boxG,C.buckle,g,0,7,1.72,.9,.6,.1);
+  mesh(boxG,skin,g,0,13.1,.2,2.6,2.6,2.4);mesh(boxG,C.hair,g,0,12.3,1.2,2.3,1.6,.6);mesh(boxG,C.hair,g,0,14.5,0,2.8,.6,2.6);
   [-.6,.6].forEach(x=>mesh(boxG,new T.MeshBasicMaterial({color:0x1a1010}),g,x,13.4,1.42,.4,.3,.1));
   const armL=new T.Group();armL.position.set(3.2,11.4,0);g.add(armL);mesh(boxG,skin,armL,0,-2.7,0,1.5,5.6,1.5);
   const arm=new T.Group();arm.position.set(-3.2,11.4,0);g.add(arm);mesh(boxG,skin,arm,0,-2.7,0,1.5,5.6,1.5);
   const club=new T.Group();club.position.set(0,-5.4,0);club.rotation.x=Math.PI/2;arm.add(club);
-  mesh(boxG,0x6b4a2f,club,0,1.8,0,1,4.5,1);mesh(rockG,0x6b4a2f,club,0,4.4,0,2.6);
-  return {g,boss:true,kind:'giant',type:'boss',rad:3.2,cd:2,throwT:6,swing:0,hit:0,walk:0,legs,arm,armL,sub:'Club · '+affText('club')};
+  mesh(boxG,C.club,club,0,1.8,0,1,4.5,1);mesh(rockG,C.club,club,0,4.4,0,2.6);
+  return {g,club,boss:true,kind:'giant',type:'boss',rad:3.2,cd:2,throwT:6,swing:0,hit:0,walk:0,legs,arm,armL,sub:'Club · '+affText('club')};
+}
+function makeColossus(){
+  const f=makeGiant({skin:0xc9a24a,leg:0x6f7a8a,boot:0x3a3a4a,body:0x8d99a8,belt:0x5a3a2a,buckle:0xffd24a,hair:0xb08a3a,club:0x56616f}),g=f.g;
+  g.scale.setScalar(1.12);
+  /* a crown, rivets, a glowing furnace in the chest and spikes on the mace */
+  for(let i=0;i<6;i++){const a=i/6*6.283;mesh(new T.ConeGeometry(.32,1,4),0xffd24a,g,Math.cos(a)*1.15,15.3,Math.sin(a)*1.05);}
+  mesh(boxG,0xffd24a,g,0,14.85,0,2.9,.35,2.7);
+  mesh(boxG,new T.MeshBasicMaterial({color:0xff9a2a}),g,0,9.4,1.62,1.6,1.4,.1);glow(g,0xff8a2a,0,9.4,2.4,6);
+  [[-2,10.8],[2,10.8],[-2,7.6],[2,7.6]].forEach(([x,y])=>mesh(boxG,0xd5deea,g,x,y,1.62,.35,.35,.12));
+  [[-.6,13.4],[.6,13.4]].forEach(([x,y])=>{mesh(boxG,new T.MeshBasicMaterial({color:0x7ff0ff}),g,x,y,1.42,.45,.3,.1);});
+  for(let i=0;i<6;i++){const a=i/6*6.283;mesh(new T.ConeGeometry(.3,1.1,4),0xd5deea,f.club,Math.cos(a)*1.3,4.4,Math.sin(a)*1.3).rotation.set(Math.sin(a)*1.57,0,-Math.cos(a)*1.57);}
+  f.colossus=true;f.sub='Royal mace · '+affText('club');
+  return f;
 }
 function giantImpact(f){
   const p=f.g.position,a=f.g.rotation.y,ix=p.x+Math.sin(a)*5.5,iz=p.z+Math.cos(a)*5.5;
@@ -2032,6 +2139,13 @@ function updateGiant(f,dt){
   }else{
     f.arm.rotation.x*=.9;
     if(gd<12){face=[gx,gz];if(f.cd<=0){f.cd=2.4;f.swing=1.1;f.hit=0;}}
+    else if(f.guard){
+      p.x+=(gx-p.x)/gd*6.5*dt;p.z+=(gz-p.z)/gd*6.5*dt;moving=true;face=[gx,gz];
+      if(f.throwT<=0&&gd<60){
+        f.throwT=R(4.5,6.5);const live=KEYS.filter(alive),o=mesh(rockG,0x56616f,scene,p.x,14,p.z,1.8);
+        shots.push({o,k:live[Math.random()*live.length|0],K:{arc:9,dmg:20},dmg:16*dmgScale(),w:'club',from:o.position.clone(),t:0,dur:.8+gd/45,aim:golem.position.clone()});thud(60,.4,.2);
+      }
+    }
     else{
       if(!f.tgt||f.tgt.dead){let bd=1e9;f.tgt=null;buildings.forEach(b=>{if(b.dead)return;const d=Math.hypot(b.x-p.x,b.z-p.z);if(d<bd){bd=d;f.tgt=b;}});}
       const b=f.tgt;
@@ -2127,16 +2241,22 @@ function updateDragon(f,dt){
 function updateBoss(f,dt,i){
   if(f.hp<=0){bossDie(f);foes.splice(i,1);return;}
   f.kind==='giant'?updateGiant(f,dt):updateDragon(f,dt);
-  if(bossRazed>=bossLimit)end(false,f.name+' wrecked '+bossLimit+' of your buildings. Only YOU get to do that!');
+  if(!f.guard&&bossRazed>=bossLimit)end(false,f.name+' wrecked '+bossLimit+' of your buildings. Only YOU get to do that!');
 }
 function bossDie(f){
-  const p=f.g.position,x=p.x,z=p.z,cols=f.kind==='giant'?[0xc49a7a,0x6b7a3a,0x5a4636]:[0x8a2424,0xd9a05a,0x5a1a2a];
+  const p=f.g.position,x=p.x,z=p.z,cols=f.colossus?[0xc9a24a,0x8d99a8,0xffd24a]:f.kind==='giant'?[0xc49a7a,0x6b7a3a,0x5a4636]:[0x8a2424,0xd9a05a,0x5a1a2a];
   for(let i=0;i<36;i++)fling(tmp.set(x+R(-3,3),R(2,10),z+R(-3,3)),cols[i%3],R(.6,1.6),12);
   for(let i=0;i<16;i++)puff(x+R(-4,4),R(1,6),z+R(-4,4),0xcbb39a,R(2,3.5),R(1,2),1.5,R(-4,4),R(-4,4));
-  scene.remove(f.g);f.mk.remove();boss=null;mode='raze';cheerT=10;stats.bosses++;
-  dropPile(f.kind==='giant'?'bone':'scale',x,z);
+  scene.remove(f.g);f.mk.remove();boss=null;mode='raze';cheerT=f.guard?0:10;stats.bosses++;
+  dropPile(f.colossus?'iron':f.kind==='giant'?'bone':'scale',x,z,f.colossus?6:4);
   KEYS.forEach(k=>{const q=parts[k];q.slots.forEach(s=>{const m=slotMax(q,s);if(s.hp<m){if(s.hp<=0)s.fly=.6;s.hp=Math.min(m,s.hp+m*.5);}});});
   essCd=greatCd=0;
+  if(f.guard){
+    big('👑 THE COLOSSUS FALLS!','Kingsreach has nothing bigger to throw at you. It left a heap of royal iron. Finish the job.',4.2);
+    say('The townsfolk do NOT cheer.',4);thud(40,1.5,.4,'sawtooth');buzz([60,40,60,40,120]);shake=1;slowmo=1;
+    if(!CODEX.bosses.includes(f.name)){CODEX.bosses.push(f.name);saveCodex();}
+    return;
+  }
   big('🏆 TOWN SAVED!','…so you can destroy it yourself. '+f.name+' left '+(f.kind==='giant'?'giant bones':'dragon scales')+' to summon from.',4.2);
   say('The townsfolk cheer for you. Awkward.',4);
   thud(40,1.5,.4,'sawtooth');buzz([60,40,60,40,120]);shake=1;slowmo=1;
@@ -2146,7 +2266,7 @@ function bossDie(f){
 function updateHeroes(dt){
   if(cheerT>0){cheerT-=dt;if(cheerT<=0)say('Right. Back to smashing.');}
   if(town>=2&&!bossDone&&mode==='raze'&&flattened>=Math.ceil(buildings.length*(mods.guest?.12:.3))){startBoss();return;}
-  if(truce()||foes.some(f=>f.hero))return;
+  if(truce()||foes.some(f=>f.hero||f.guard))return;
   if((heroT-=dt*(mods.heroes?2:1))<=0){spawnHero();heroT=R(55,85)/(1+.08*(town-1));}
 }
 
@@ -2328,12 +2448,12 @@ function hud(){
     const cls=(chosen===k?'sel ':'')+(p.hp<=0?'gone':p.burn>0?'hot':f<.3?'low':'')+(p.big?' big':'');
     if(b.className!==cls)b.className=cls;
   });
-  txt(E.tname,(daily?'📅 Daily':'Town '+town)+' · '+townName);
+  txt(E.tname,daily?'📅 Daily · '+townName:kindNow==='capital'?'👑 '+townName:'Town '+town+(town<CAMPAIGN?'/'+CAMPAIGN:'')+' · '+townName);
   css(E.fill,'width',Math.round(flattened/buildings.length*100)+'%');
   txt(E.alarm,mode==='defend'?'SAVE THE TOWN (to wreck it later) · 💥 '+bossRazed+'/'+bossLimit
     :cheerT>0?'Truce. The townsfolk are grateful. For now.'
     :panicT>0?'PANIC! Townsfolk fleeing · '+Math.ceil(panicT)+'s'
-    :'Alarm: '+TIERS[tier]+(bellDown?' 🔕':'')+' · '+flattened+'/'+buildings.length+' razed'+(crews.length?' · 🔨'+crews.length:''));
+    :(boss&&boss.guard?'👑 Colossus · ':'')+'Alarm: '+TIERS[tier]+(bellDown?' 🔕':'')+' · '+flattened+'/'+buildings.length+' razed'+(crews.length?' · 🔨'+crews.length:''));
   if(contract){
     E.quest.hidden=false;
     txt(E.quest,'📜 '+contract.def.t+(contract.need>1?' ('+contract.n+'/'+contract.need+')':'')+' · '+Math.ceil(contract.t)+'s');
@@ -2413,7 +2533,7 @@ function rollMods(){
   return m;
 }
 function modText(m){
-  const a=[];if(m.look==='night')a.push('🌙 Night raid');if(m.look==='rain')a.push('🌧️ Downpour');
+  const a=[];if(m.look==='night')a.push('🌙 Night raid');if(m.look==='rain')a.push('🌧️ Downpour');if(m.look==='crown')a.push('🌅 Red sky');
   for(const k in MODS)if(m[k])a.push(MODS[k].e+' '+MODS[k].name);
   return a.join(' · ');
 }
@@ -2422,7 +2542,8 @@ function modText(m){
 const LOOKS={
   dusk:{bg:0xf0a57c,fog:0xd99a8c,near:75,far:210,hemi:.62,hc:0xc9d4ff,sun:.95,sc:0xffc27a,sky:0xffffff,disc:0xffe3a6,ds:1,cloud:0xffd9c2},
   night:{bg:0x15132a,fog:0x1b1934,near:55,far:175,hemi:.36,hc:0x8090ff,sun:.42,sc:0xa4b6ff,sky:0x2c3266,disc:0xeef3ff,ds:.55,cloud:0x3a3f66},
-  rain:{bg:0x7a7f8c,fog:0x80858f,near:38,far:150,hemi:.58,hc:0xc8d0e0,sun:.32,sc:0xdfe6f0,sky:0x8a90a0,disc:0xcfd6e0,ds:0,cloud:0x9aa0ac}
+  rain:{bg:0x7a7f8c,fog:0x80858f,near:38,far:150,hemi:.58,hc:0xc8d0e0,sun:.32,sc:0xdfe6f0,sky:0x8a90a0,disc:0xcfd6e0,ds:0,cloud:0x9aa0ac},
+  crown:{bg:0xc4607a,fog:0xb8687e,near:70,far:200,hemi:.6,hc:0xffd0e6,sun:1,sc:0xff9a62,sky:0xffd6e2,disc:0xffd27a,ds:1.35,cloud:0xf0a8b8}
 };
 const RAIN=650, rainPos=new Float32Array(RAIN*6), rainGeo=new T.BufferGeometry();
 rainGeo.setAttribute('position',new T.BufferAttribute(rainPos,3));
@@ -2496,7 +2617,10 @@ const BARK={
   contractDone:['Job done. Pay up.','Another satisfied client: me.'],
   daily:['Daily chore done! Gold star for me.','Tick! I do love a list.'],
   wand:['Pew.','Take that, tiny person!'],
-  win:['Not one roof left. Chef\'s kiss.','{t}: now with 100% more rubble.']
+  win:['Not one roof left. Chef\'s kiss.','{t}: now with 100% more rubble.'],
+  capital:['Kingsreach. Smell that? Royal masonry.','The king\'s own city. He was rude to me once. Once!','Every banner in this town is about to be a rag.'],
+  colossus:['Is that brass? He built a golem? He COPIED me?','Knock its crown off!','A royal golem. How derivative.'],
+  road:['Left or right? Both end in rubble.','I do love a scenic route.','Pick one with good masonry.']
 };
 const BCD={raze:7,multi:6,rampage:6,limb:4,low:30,idle:25,hurl:7,hurlHit:9,bump:12,tooBig:18,stomp:10,burn:9,douse:14,crewDone:8,crewCaught:6,wand:20,summon:6};
 let barkT=0, barkGlobal=0, barkCD={}, bags={};
@@ -2706,7 +2830,7 @@ function landmarkDown(s){
     bellDown=true;tier=Math.max(Math.min(town-1,3),tier-1);if(s.bellTop)s.bellTop.visible=false;
     say('🔕 The bell tower falls! The alarm quiets down.',3.2,2);bark('bell',{},true);thud(300,1.8,.15,'sine');
   }else if(s.landmark==='hall'){
-    panicT=10;say('🏛️ The great hall falls! Panic in the streets!',3.2,2);bark('hall',{},true);civilians(s);civilians(s);
+    panicT=10;say(kindNow==='capital'?'🏰 The keep falls! The king leaves by the back gate!':'🏛️ The great hall falls! Panic in the streets!',3.2,2);bark('hall',{},true);civilians(s);civilians(s);
   }else if(s.landmark==='mill'){
     dropPile('wood',clamp(s.x+R(-2,2),-56,56),clamp(s.z+5,-56,56),4);say('The windmill topples. Plenty of timber to summon from.',3,2);
   }
@@ -2778,9 +2902,10 @@ function hitDir([x,z]){
 /* =====================================================================
    Grimoire, robes, daily town and daily challenges
    ===================================================================== */
-const CODEX=Object.assign({alloys:[],heroes:[],bosses:[],dailyDone:0,robe:0,streak:0,lastClear:''},store.get('myGolem.codex',{}));
+const CODEX=Object.assign({alloys:[],heroes:[],bosses:[],dailyDone:0,robe:0,streak:0,lastClear:'',crowns:0,kinds:[]},store.get('myGolem.codex',{}));
+if(!Array.isArray(CODEX.kinds))CODEX.kinds=[];
 const saveCodex=()=>store.set('myGolem.codex',CODEX);
-const ROBES=[{n:'Violet',c:[0x4b2a8f,0x6c3fc2],need:0},{n:'Crimson',c:[0x7a1f2b,0xb2343f],need:3},{n:'Moss',c:[0x2f5a3a,0x4f8a4f],need:9},{n:'Midnight',c:[0x1a2244,0x34467a],need:18},{n:'Gilded',c:[0x8a6a1a,0xe0b23a],need:30}];
+const ROBES=[{n:'Violet',c:[0x4b2a8f,0x6c3fc2],need:0},{n:'Crimson',c:[0x7a1f2b,0xb2343f],need:3},{n:'Moss',c:[0x2f5a3a,0x4f8a4f],need:9},{n:'Midnight',c:[0x1a2244,0x34467a],need:18},{n:'Gilded',c:[0x8a6a1a,0xe0b23a],need:30},{n:'Ermine',c:[0xf2ece0,0x9a1f2b],need:1e9,crown:1}];
 function setRobe(i){const r=ROBES[i]||ROBES[0];robeM.material=brimM.material=mat(r.c[0]);hatM.material=mat(r.c[1]);}
 const dayKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const CH=[
@@ -2838,12 +2963,14 @@ const streak=()=>CODEX.lastClear===dayKey()||CODEX.lastClear===dayKey(Date.now()
 /* ---------- saving a run between towns ---------- */
 function saveRun(next){
   if(daily)return;
-  store.set('myGolem.run',{v:2,next,town,total,level,townName,upcoming,perk,gems,boost,nemesis,parts:Object.fromEntries(KEYS.map(k=>[k,parts[k].slots.map(s=>s.m)]))});
+  const mod=['union','heroes','bastion','guest'].find(m=>mods[m]&&!(KINDS[kindNow].mods||{})[m])||null;
+  store.set('myGolem.run',{v:2,next,town,total,level,townName,upcoming,perk,gems,boost,nemesis,kind:kindNow,look:mods.look,mod,opts,boonDone,crowned,route:ROUTE,parts:Object.fromEntries(KEYS.map(k=>[k,parts[k].slots.map(s=>s.m)]))});
 }
 const loadRun=()=>{const r=store.get('myGolem.run',null);return r&&r.v===2&&r.parts?r:null;};
 const clearRun=()=>store.del('myGolem.run');
 function restoreRun(r){
   daily=null;town=r.town;total=r.total;level=r.level;setChair(level);perk=r.perk||{};gems=r.gems||[];boost=r.boost||{};nemesis=r.nemesis||[];syncShell();
+  kindNow=KINDS[r.kind]?r.kind:'market';opts=Array.isArray(r.opts)&&r.opts.length?r.opts:null;boonDone=!!r.boonDone;crowned=!!r.crowned;ROUTE=Array.isArray(r.route)?r.route:[];
   KEYS.forEach(k=>{buildPart(k,'stone');const p=parts[k];(r.parts[k]||[]).forEach((m,i)=>{const s=p.slots[i];if(s&&MATS[m]&&m!=='stone'){s.m=m;dress(s,i);s.hp=slotMax(p,s);}});});
 }
 
@@ -2855,7 +2982,7 @@ const boonIcon=id=>BOON_ICON[id.startsWith('wand')?'wand':id.startsWith('hurl')?
 function disarm(){clearTimeout(altTimer);const a=$('alt');a.classList.remove('arm');if(altAsk)a.textContent=altAsk.label;}
 function card(title,lead,html,goText,o={}){
   $('title').textContent=title;$('lead').textContent=lead;$('stats').innerHTML=html;
-  const go=$('go');go.textContent=o.lock?'Pick a boon':goText;go.disabled=!!o.lock;goAction=o.go||null;
+  const go=$('go');go.textContent=o.lock?(o.lockText||'Pick a boon'):goText;go.disabled=!!o.lock;goAction=o.go||null;
   clearTimeout(altTimer);$('alt').classList.remove('arm');
   $('alt').hidden=!o.alt;if(o.alt)$('alt').textContent=o.alt;altAction=o.altFn||null;
   altAsk=o.alt&&o.sure?{label:o.alt,sure:o.sure}:null;
@@ -2909,12 +3036,14 @@ function renderCodex(){
     :'<div class="ch" style="opacity:.55">❔ <b>???</b> = '+EMO[A.a]+' + ?</div>').join('');
   h+='<h3>⚔️ Heroes beaten ('+heroes.filter(n=>CODEX.heroes.includes(n)).length+'/'+heroes.length+')</h3>'+heroes.map(n=>'<span class="tagl'+(CODEX.heroes.includes(n)?'':' no')+'">'+n+'</span>').join('');
   h+='<h3>🐉 Bosses driven off ('+bosses.filter(n=>CODEX.bosses.includes(n)).length+'/'+bosses.length+')</h3>'+bosses.map(n=>'<span class="tagl'+(CODEX.bosses.includes(n)?'':' no')+'">'+n+'</span>').join('');
-  h+='<h3>👘 Robes</h3><div class="robes"></div><p style="opacity:.7;font-size:12px">Unlock more by finishing daily challenges ('+CODEX.dailyDone+' done).</p>';
+  const kinds=Object.keys(KINDS);
+  h+='<h3>🗺️ The king\'s road</h3><div class="ch">👑 Kingsreach flattened: <b>'+(CODEX.crowns||0)+'</b> time'+(CODEX.crowns===1?'':'s')+'</div><div style="margin-top:6px">'+kinds.map(k=>'<span class="tagl'+(CODEX.kinds.includes(k)?'':' no')+'">'+(CODEX.kinds.includes(k)?KINDS[k].e+' '+KINDS[k].n:'❔ ???')+'</span>').join('')+'</div>';
+  h+='<h3>👘 Robes</h3><div class="robes"></div><p style="opacity:.7;font-size:12px">Unlock more by finishing daily challenges ('+CODEX.dailyDone+' done). The last robe is for whoever flattens Kingsreach.</p>';
   $('p_codex').innerHTML=h;
   const box=$('p_codex').querySelector('.robes');
   ROBES.forEach((r,i)=>{
     const b=document.createElement('button');b.style.background='#'+r.c[1].toString(16).padStart(6,'0');
-    const open=CODEX.dailyDone>=r.need;b.disabled=!open;b.title=r.n;b.textContent=open?'':r.need;
+    const open=r.crown?(CODEX.crowns||0)>0:CODEX.dailyDone>=r.need;b.disabled=!open;b.title=r.n;b.textContent=open?'':r.crown?'👑':r.need;
     if(CODEX.robe===i)b.classList.add('on');
     b.addEventListener('click',()=>{CODEX.robe=i;saveCodex();setRobe(i);renderCodex();});
     box.appendChild(b);
@@ -2969,7 +3098,12 @@ function clearActors(){
 function startTown(save=true){
   clearActors();clearMsgs();
   if(daily){rnd=seeded(daily.seed);townName=makeName();mods={look:daily.look,[daily.mod]:1};}
-  else{townName=upcoming||makeName();upcoming=makeName();mods=rollMods();}
+  else{
+    const o=road||{name:makeName(),kind:'market',look:'dusk'};road=null;
+    townName=o.name;kindNow=KINDS[o.kind]?o.kind:'market';mods={look:o.look||'dusk'};if(o.mod)mods[o.mod]=1;Object.assign(mods,KINDS[kindNow].mods||{});
+  }
+  if(daily)kindNow='market';
+  boonDone=false;opts=null;
   buildTown();rnd=Math.random;
   setLook(mods.look);
   /* the golem grows a little with every town it eats */
@@ -2982,7 +3116,7 @@ function startTown(save=true){
   panicT=0;bellDown=false;contractT=town===1?45:R(14,22);lastContract='';combo=0;comboT=0;finale=0;slowmo=0;hitStop=0;summoned=new Set();idleT=0;
   if(save&&!daily)saveRun(false);
 }
-function newRun(save=true){town=1;total=0;level=0;setChair(0);perk={};gems=[];boost={};nemesis=[];daily=null;KEYS.forEach(k=>buildPart(k,'stone'));upcoming='';startTown(save);}
+function newRun(save=true){town=1;total=0;level=0;setChair(0);perk={};gems=[];boost={};nemesis=[];daily=null;crowned=false;ROUTE=[];KEYS.forEach(k=>buildPart(k,'stone'));upcoming='';road={name:makeName(),kind:'market',look:'dusk'};startTown(save);}
 function nextTown(){
   town++;
   /* the golem pulls itself back together, keeping what each part is made of */
@@ -2990,21 +3124,25 @@ function nextTown(){
   startTown();
 }
 function play(){state='play';$('over').style.display='none';closeSheet();document.body.classList.remove('menu');last=performance.now();}
+/* the mods a road card rolled, without the ones that come with the kind of town */
+const rolledMods=m=>{const o=Object.assign({},m),km=KINDS[kindNow].mods||{};for(const k in km)delete o[k];return o;};
+function townTitle(){return kindNow==='capital'?'👑 Kingsreach':'Town '+town+(town<CAMPAIGN?' of '+CAMPAIGN:'')+': '+townName;}
 function introTown(){
-  const t=modText(mods);
-  if(t)big((daily?'Daily: ':'Town '+town+': ')+townName,t,3);
+  const t=modText(daily?mods:rolledMods(mods));
+  if(daily){if(t)big('Daily: '+townName,t,3);}
+  else{const K=KINDS[kindNow];big(townTitle(),(kindNow==='capital'?['The end of the king\'s road']:[K.e+' '+K.n,regionOf(town).n]).concat(t?[t]:[]).join(' · '),3.4);}
   if(mods.look==='night')bark('night',{t:townName},true);else if(mods.look==='rain')bark('rain',{},true);
 }
 function newRunPlay(){
   clearRun();newRun();play();
   if(!hint('move','Drag anywhere to walk. Push into houses to smash them.'))say('Go terrorize them.');
-  bark('start',{t:townName},true);
+  laterBark('start');big(townTitle(),'The Shires · Kingsreach is eleven towns down the road.',3.6);
 }
 function continueRun(r){
   restoreRun(r);
-  if(r.next){townName=r.townName;upcoming=r.upcoming;state='between';showBetween();return;}
-  upcoming=r.townName;startTown();upcoming=r.upcoming;saveRun(false);
-  play();say('Town '+town+': '+townName+'. Welcome back.',3,1);introTown();bark('newTown',{t:townName},true);
+  if(r.next){townName=r.townName;upcoming=r.upcoming;state='between';if(boonDone)showRoads();else showBetween();return;}
+  road={name:r.townName,kind:r.kind||'market',look:r.look||'dusk',mod:r.mod||null};startTown();saveRun(false);
+  play();say('Welcome back.',3,1);introTown();laterBark(kindNow==='capital'?'capital':'newTown');
 }
 function startDailyPlay(){
   const D=dailyInfo();daily=D;town=3;total=0;level=1;setChair(1);perk={};gems=[];boost={};nemesis=[];
@@ -3015,26 +3153,89 @@ function startDailyPlay(){
 }
 function titleCard(){
   state='menu';const r=loadRun();
-  card('My Golem','You are the sorcerer in the saddle. Flatten town after town before they break your golem apart.','',
-    r?(r.next?'Continue · march to town '+(r.town+1):'Continue · town '+r.town):'Wake the golem',
+  card('My Golem','You are the sorcerer in the saddle. March down the king\'s road and flatten every town on the way to Kingsreach.','',
+    r?(r.next?(r.town+1===CAMPAIGN&&!r.crowned?'Continue · march on Kingsreach':'Continue · march to town '+(r.town+1)):(r.kind==='capital'?'Continue · Kingsreach':'Continue · town '+r.town)):'Wake the golem',
     {go:r?()=>continueRun(r):newRunPlay,alt:r?'Start a new run':null,altFn:newRunPlay,sure:'Tap again to erase your saved run',daily:true,view:'title'});
 }
 function quitToTitle(){daily=null;newRun(false);titleCard();}
 function statsHTML(){
   return '<div><b>'+stats.razed+'</b>razed here</div><div><b>'+total+'</b>razed this run</div>'+
-    '<div><b>'+stats.caught+'</b>crews scattered</div><div><b>'+stats.heroes+'</b>heroes beaten</div><div><b>'+(stats.bosses?'Saved':'–')+'</b>from bosses</div>'+'<div><b>'+fmt(elapsed)+'</b>time in town</div>';
+    '<div><b>'+stats.caught+'</b>crews scattered</div><div><b>'+stats.heroes+'</b>heroes beaten</div><div><b>'+(stats.bosses?(kindNow==='capital'?'Felled':'Saved'):'–')+'</b>'+(kindNow==='capital'?'the Colossus':'from bosses')+'</div>'+'<div><b>'+fmt(elapsed)+'</b>time in town</div>';
 }
 function showBetween(fresh){
   boonPick=null;
   const quip=fresh&&SET.barks?'🧙 “'+pickOne(BARK.win).replace('{t}',townName)+'” ':'Not one roof left standing. ';
-  card(townName+' is rubble!',quip+'The golem pulls itself back together. Pick a boon for the march.',statsHTML(),'March on to '+upcoming,
+  card(townName+' is rubble!',quip+'The golem pulls itself back together. Pick a boon for the march.',statsHTML(),'Choose the road',
     {boons:rollBoons(),lock:true,tabs:false,view:'between',go:()=>{
-      if(!boonPick)return;perk[boonPick]=P(boonPick)+1;cashGems(boonPick);nextTown();play();
-      say('Town '+town+': '+townName+'. Word of you has spread.',3.5,1);introTown();bark('newTown',{t:townName},true);}});
+      if(!boonPick)return;perk[boonPick]=P(boonPick)+1;cashGems(boonPick);boonDone=true;saveRun(true);showRoads();}});
+}
+/* ---------- the king's road ---------- */
+let ROUTE=[];
+function rollRoads(n){
+  if(n===CAMPAIGN&&!crowned)return [{name:'Kingsreach',kind:'capital',look:'crown',mod:null}];
+  const pool=Object.keys(KINDS).filter(k=>k!=='capital'&&n>=(KINDS[k].from||2)).sort(()=>Math.random()-.5);
+  /* don't offer the kind you just razed first, so the fork always has a change of scenery */
+  pool.sort((a,b)=>(a===kindNow)-(b===kindNow));
+  const count=n>=3&&Math.random()<.35?3:2,out=[],names=new Set([townName]);
+  for(const k of pool.slice(0,count)){
+    let name;do name=makeName();while(names.has(name)||name==='Kingsreach');names.add(name);
+    const g=regionOf(n),r=Math.random();
+    const look=k==='barrow'?(Math.random()<.25?'rain':'night'):n<3?'dusk':r<g.odds[0]?'night':r<g.odds[0]+g.odds[1]?'rain':'dusk';
+    const free=['union','heroes','bastion'].filter(m=>!(KINDS[k].mods||{})[m]);
+    out.push({name,kind:k,look,mod:n>=4&&Math.random()<.3?pickOne(free):null});
+  }
+  return out;
+}
+function roadMap(n){
+  if(n>CAMPAIGN||crowned)return '';
+  let h='<div class="roadmap" aria-label="Town '+n+' of '+CAMPAIGN+'">';
+  for(let i=1;i<=CAMPAIGN;i++)h+='<span class="'+(i<n?'done':i===n?'now':'')+(i===CAMPAIGN?' cap':'')+'">'+(i===CAMPAIGN?'👑':i===n?i:'')+'</span>';
+  return h+'</div>';
+}
+function showRoads(){
+  roadPick=null;const n=town+1;
+  if(!opts){opts=rollRoads(n);saveRun(true);}
+  const cap=opts.length===1&&opts[0].kind==='capital', left=CAMPAIGN-n;
+  const lead=cap?'Eleven towns down. One road left, and it runs straight to the capital. Kingsreach has heard you coming.'
+    :n<CAMPAIGN?'The road forks in '+regionOf(n).n.replace('The ','the ')+'. '+(left===1?'One more town':left+' more towns')+' to Kingsreach, and each one has different things to rebuild from.'
+    :'The road forks again. Nobody out here has heard of you yet. Give it a minute.';
+  card(cap?'The road ends at Kingsreach':'Where to next?',lead,'','',{lock:true,lockText:'Pick a road',tabs:false,view:'between'});
+  const bn=$('boons'),go=$('go');bn.hidden=false;bn.innerHTML=roadMap(n);$('gap').hidden=true;
+  const pickRoad=(o,e)=>{roadPick=o;bn.querySelectorAll('.boon').forEach(c=>{c.classList.toggle('sel',c===e);c.setAttribute('aria-pressed',c===e);});
+    go.textContent=o.kind==='capital'?'March on Kingsreach':'March on to '+o.name;go.disabled=false;thud(700,.12,.08,'sine');};
+  opts.forEach(o=>{
+    const K=KINDS[o.kind],e=document.createElement('button');e.className='boon road';e.setAttribute('aria-pressed','false');
+    const extra=modText(Object.assign({look:o.look},o.mod?{[o.mod]:1}:{}));
+    e.innerHTML='<i>'+K.e+'</i><div><b>'+o.name+'</b><span>'+K.n+'. '+K.d+'</span><span class="mats" aria-label="Rebuild from: '+K.mats.join(', ')+'">Rebuild from '+K.mats.map(m=>EMO[m]).join(' ')+'</span>'+(extra?'<em>'+extra+'</em>':'')+'</div>';
+    e.addEventListener('click',()=>pickRoad(o,e));bn.appendChild(e);
+  });
+  if(opts.length===1)pickRoad(opts[0],bn.querySelector('.boon'));
+  goAction=()=>{if(!roadPick)return;road=roadPick;nextTown();play();introTown();laterBark(kindNow==='capital'?'capital':'newTown');};
+}
+/* let the town's banner fade before the sorcerer pipes up */
+function laterBark(k){const at=town;setTimeout(()=>{if(state==='play'&&town===at)bark(k,{t:townName},true);},3300);}
+/* ---------- the end of the road ---------- */
+const CROWN={
+  stone:['The Stone Regent','Your golem, still mostly plain stone, sits down where the throne room used to be and simply stays. The court argues for a week about whether it counts as a statue. You hold court from its shoulder.'],
+  water:['The Tide King','Your golem, more fountain than masonry by now, spills across the ruins of the palace and leaves the whole square an inch underwater. The court wades in to bow. Nobody asked them to wade.'],
+  wood:['The Green Usurper','Your golem, timber to the knuckles, puts down roots in the rubble of the keep. By spring it has leaves. The king writes from his cousin\'s house to ask for his chair back. It is under the golem.'],
+  iron:['The Iron Tyrant','Your golem, forge iron from head to heel, settles onto the heap that was the keep and creaks once. The court calls you the Iron Tyrant. You prefer "landlord".'],
+  rubble:['The Rubble Throne','Your golem is mostly other people\'s houses by now. It settles into a heap where the palace stood and dares anyone to tidy it. Nobody does.'],
+  bone:['The Bone Crown','Your golem, all giants\' bones and old grudges, rattles up what is left of the palace steps. The court faints in a tidy row. The one herald still standing crowns you, very quickly.'],
+  scale:['The Wyrm-Crowned','Your golem, armoured in dragon scale, curls round the ruined keep as if it laid an egg there. Every dragon in the north sends a polite letter. So does the king, from a long way off.']
+};
+function mainMat(){const c={};KEYS.forEach(k=>parts[k].slots.forEach(q=>{if(q.hp>0)c[q.m]=(c[q.m]||0)+q.w;}));let best='stone',v=-1;for(const m in c)if(c[m]>v){v=c[m];best=m;}return best;}
+function crownEnding(){
+  const first=!(CODEX.crowns>0);CODEX.crowns=(CODEX.crowns||0)+1;saveCodex();
+  crowned=true;saveRun(true);
+  const [title,text]=CROWN[mainMat()]||CROWN.stone;
+  card('👑 '+title,text+' Twelve towns, '+total+' buildings.'+(first?' 👘 New robe unlocked: Ermine.':''),statsHTML(),'March beyond the crown',
+    {go:()=>showBetween(false),alt:'Raise another golem',altFn:()=>{clearRun();newRunPlay();},sure:'Tap again to end this run',tabs:false,view:'result'});
+  if(ROUTE.length){const bn=$('boons');bn.hidden=false;bn.innerHTML='<p class="cash">Your road: '+ROUTE.map(k=>(KINDS[k]||KINDS.market).e).join(' ')+'</p>';}
 }
 function pause(){
   if(state!=='play')return;state='pause';stick={x:0,y:0,id:null};$('stick').style.display='none';
-  card('Paused',(daily?'Daily Town: ':'Town '+town+': ')+townName+(gems.length?'. 💎 '+gems.length+' hero crystal'+(gems.length>1?'s':'')+', +'+Math.round((gemMult()-1)*100)+'% damage':''),statsHTML(),'Resume',
+  card('Paused',(daily?'Daily Town: '+townName:townTitle()+' · '+KINDS[kindNow].n)+(gems.length?'. 💎 '+gems.length+' hero crystal'+(gems.length>1?'s':'')+', +'+Math.round((gemMult()-1)*100)+'% damage':''),statsHTML(),'Resume',
     {go:play,alt:daily?'Quit the daily':'Abandon run',altFn:()=>{if(!daily)clearRun();quitToTitle();},sure:daily?'Tap again to quit':'Tap again to abandon this run',view:'pause'});
 }
 function end(win,why){
@@ -3047,8 +3248,11 @@ function end(win,why){
     return;
   }
   saveBest();
-  if(win){state='between';buzz([40,60,40]);saveRun(true);showBetween(true);}
-  else{state='end';buzz(200);clearRun();card(why?'Town stolen!':'Golem destroyed',why||'The folk of '+townName+' cheer. You reached town '+town+'.',statsHTML(),'Raise another golem',{go:newRunPlay,daily:true});}
+  if(win){if(!CODEX.kinds.includes(kindNow)){CODEX.kinds.push(kindNow);saveCodex();}ROUTE.push(kindNow);
+    state='between';buzz([40,60,40]);
+    if(kindNow==='capital'&&!crowned){crownEnding();return;}
+    saveRun(true);showBetween(true);}
+  else{state='end';buzz(200);clearRun();card(why?'Town stolen!':'Golem destroyed',why||'The folk of '+townName+' cheer. You reached '+(kindNow==='capital'?'the gates of Kingsreach':'town '+town+(town<CAMPAIGN&&!crowned?' of '+CAMPAIGN:''))+'.',statsHTML(),'Raise another golem',{go:newRunPlay,daily:true});}
 }
 $('go').addEventListener('click',()=>{audioInit();if(goAction)goAction();});
 $('alt').addEventListener('click',()=>{

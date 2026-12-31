@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/brand/ham-icon.svg">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Golem">
+<meta name="theme-color" content="#160f22">
 <title>My Golem</title>
 <meta name="claude:search" content="My Golem is a low poly 3D browser game where you are a sorcerer riding on a golem's back, smashing a town. Townsfolk fight back and knock pieces off, and you rebuild limbs from fountain water, rubble, trees and forge iron into mixed-material parts. Houses break apart block by block, builder crews fortify the far side of town, named heroes with weapon affinities drop by, and giants or dragons turn a level into saving the town. Each new town is bigger and tougher. Played one-handed in portrait on a phone.">
 <style>
@@ -23,6 +30,10 @@ svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;strok
 </style>
 <style>/* maker logo: back to this game's tab on the landing page */a#maker{position:absolute;top:calc(150px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:1;line-height:0;border-radius:14px;pointer-events:auto;touch-action:manipulation}a#maker img{display:block;width:84px;height:84px;max-width:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55))}a#maker:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
 <style>#over:not([data-view=title]) #maker{display:none}</style>
+<style>/* full screen button, Home Screen steps and rev tag */
+:root{--fs-bg:#2a2038;--fs-ink:#f3ead8;--fs-dim:#b3a6c4;--fs-btn:#ffb547;--fs-btn-ink:#36170c;--fs-soft:#43355a;--fs-line:#7ff0ff55}
+[data-fs][hidden]{display:none!important}#card>[data-fs]{width:100%;clip-path:var(--cut);margin-top:9px;min-height:44px;font:800 14px/1.2 var(--slab)}
+</style>
 </head>
 <body>
 <style>
@@ -196,8 +207,9 @@ body.menu #rev{display:block}
   <button id="go">Wake the golem</button>
   <button id="daily" hidden></button>
   <button id="alt" hidden>Abandon run</button>
+  <button data-fs hidden>Full screen</button>
   <nav id="tabs"><button data-t="help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3"/><path d="M12 19h.01"/></svg><span>How to play</span></button><button data-t="today"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Today</span></button><button data-t="codex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14"/></svg><span>Grimoire</span></button><button data-t="opts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg><span>Settings</span></button></nav>
-  <p id="best"></p><div id="rev">rev 3</div>
+  <p id="best"></p><div id="rev">rev 4</div>
 </div></div>
 <div id="sheet" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="stitle">
   <div id="shead"><h2 id="stitle"></h2><button id="close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -3426,5 +3438,6 @@ function lookHash(){
 }
 addEventListener('hashchange',lookHash);lookHash();
 </script>
+<script src="/brand/fullscreen.js" data-title="Make room for the golem"></script>
 </body>
 </html>
